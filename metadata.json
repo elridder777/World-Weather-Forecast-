@@ -1,0 +1,6 @@
+{
+  "name": "Avidan Support Weather",
+  "description": "Precision corporate weather forecast exhibition and meteorological brief platform by Avidan Support Limited.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

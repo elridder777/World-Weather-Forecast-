@@ -1,0 +1,566 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Honor explicit reduce-motion toggle and OS preference */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-animated {
+    animation: none !important;
+  }
+}
+
+.wx-animated {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes wx-cloud-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.6px, -1.8px, 0);
+  }
+}
+
+@keyframes wx-cloud-drift-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-1.8px, 1px, 0);
+  }
+}
+
+@keyframes wx-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wx-sun-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes wx-halo-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.45;
+  }
+}
+
+@keyframes wx-rain-streak {
+  0% {
+    transform: translate3d(0.6px, -2.5px, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-1px, 3.5px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes wx-snow-drift {
+  0% {
+    transform: translate3d(-0.8px, -2.2px, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(1.1px, 0.8px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-0.5px, 3.6px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes wx-lightning-flash {
+  0%, 64%, 72%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  67%, 75% {
+    opacity: 0.3;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes wx-mist-slide-a {
+  0%, 100% {
+    transform: translate3d(-1.5px, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(1.8px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes wx-mist-slide-b {
+  0%, 100% {
+    transform: translate3d(1.8px, 0, 0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(-1.5px, 0, 0);
+    opacity: 0.6;
+  }
+}
+
+@keyframes wx-wind-stream {
+  0% {
+    stroke-dashoffset: 28;
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+}
+
+.wx-float {
+  animation: wx-cloud-drift 3.8s ease-in-out infinite;
+}
+
+.wx-float-alt {
+  animation: wx-cloud-drift-alt 4.6s ease-in-out infinite;
+}
+
+.wx-spin {
+  animation: wx-spin-slow 18s linear infinite;
+}
+
+.wx-sun-pulse {
+  animation: wx-sun-pulse 3.2s ease-in-out infinite;
+}
+
+.wx-halo {
+  animation: wx-halo-pulse 3.2s ease-in-out infinite;
+}
+
+.wx-rain-1 {
+  animation: wx-rain-streak 1.35s linear infinite;
+}
+
+.wx-rain-2 {
+  animation: wx-rain-streak 1.35s linear 0.45s infinite;
+}
+
+.wx-rain-3 {
+  animation: wx-rain-streak 1.35s linear 0.9s infinite;
+}
+
+.wx-snow-1 {
+  animation: wx-snow-drift 2.4s ease-in-out infinite;
+}
+
+.wx-snow-2 {
+  animation: wx-snow-drift 2.4s ease-in-out 0.8s infinite;
+}
+
+.wx-snow-3 {
+  animation: wx-snow-drift 2.4s ease-in-out 1.6s infinite;
+}
+
+.wx-lightning {
+  animation: wx-lightning-flash 3s ease-in-out infinite;
+}
+
+.wx-mist-a {
+  animation: wx-mist-slide-a 3.8s ease-in-out infinite;
+}
+
+.wx-mist-b {
+  animation: wx-mist-slide-b 3.8s ease-in-out infinite;
+}
+
+.wx-wind-1 {
+  stroke-dasharray: 20 8;
+  animation: wx-wind-stream 2.2s linear infinite;
+}
+
+.wx-wind-2 {
+  stroke-dasharray: 22 8;
+  animation: wx-wind-stream 2.6s linear 0.35s infinite;
+}
+
+.wx-wind-3 {
+  stroke-dasharray: 14 6;
+  animation: wx-wind-stream 2s linear 0.7s infinite;
+}
+
+.forecast-strip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+
+.forecast-strip-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.forecast-strip-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.forecast-strip-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(34, 211, 238, 0.4);
+  border-radius: 3px;
+}
+
+/* 55" to 100" TV Web Display Responsive Containers & Scaling */
+.tv-container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 72rem; /* 1152px standard desktop */
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tv-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tv-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* 55"–65" Smart TV (1920px+ viewport) */
+@media (min-width: 1840px) {
+  html:not([data-tv-scale="tv75"]):not([data-tv-scale="tv100"]) {
+    font-size: 17px;
+  }
+  .tv-container {
+    max-width: 1640px;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+/* 75"–85" Smart TV (QHD / 4K scaled viewport) */
+@media (min-width: 2400px) {
+  html:not([data-tv-scale="tv55"]):not([data-tv-scale="tv100"]) {
+    font-size: 19px;
+  }
+  .tv-container {
+    max-width: 2040px;
+    padding-left: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}
+
+/* 98"–100" Command Wallboard (native 4K 3200px+ viewport) */
+@media (min-width: 3200px) {
+  html:not([data-tv-scale="tv55"]):not([data-tv-scale="tv75"]) {
+    font-size: 21px;
+  }
+  .tv-container {
+    max-width: 2460px;
+    padding-left: 5.5rem;
+    padding-right: 5.5rem;
+  }
+}
+
+/* Explicit TV Mode presets (calibrated for 55" to 100" viewing distances on desktop/TV screens >= 1024px) */
+@media (min-width: 1024px) {
+  html[data-tv-mode="true"] .tv-container {
+    max-width: min(94vw, 2280px);
+    padding-left: clamp(2rem, 3.2vw, 5.5rem);
+    padding-right: clamp(2rem, 3.2vw, 5.5rem);
+  }
+
+  html[data-tv-mode="true"][data-tv-scale="tv55"] {
+    font-size: 17px;
+  }
+
+  html[data-tv-mode="true"][data-tv-scale="tv75"] {
+    font-size: 19px;
+  }
+
+  html[data-tv-mode="true"][data-tv-scale="tv100"] {
+    font-size: 21px;
+  }
+}
+
+html[data-tv-mode="true"] button:focus-visible,
+html[data-tv-mode="true"] a:focus-visible,
+html[data-tv-mode="true"] input:focus-visible,
+html[data-tv-mode="true"] textarea:focus-visible {
+  outline: 3px solid #22d3ee !important;
+  outline-offset: 2px !important;
+}
+
+/* Additional GPU-composited animations for every telemetry module */
+@keyframes wx-radar-sweep-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+@keyframes wx-wave-glide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -1.5px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wx-beacon-ring {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes wx-ambient-rain-drop {
+  0% {
+    transform: translate3d(6px, -28px, 0) rotate(12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-24px, 250px, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wx-ambient-rain-ripple {
+  0% {
+    transform: scaleX(0.25) scaleY(0.4);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scaleX(1.65) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes wx-sunbeam-corona {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes wx-ambient-lightning-sky {
+  0%, 72%, 77%, 82%, 100% {
+    opacity: 0;
+  }
+  74%, 79% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes wx-ambient-snow-flake {
+  0% {
+    transform: translate3d(-6px, -16px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(10px, 72px, 0);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-8px, 250px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes wx-ambient-cloud {
+  0%, 100% {
+    transform: translate3d(-16px, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, -3px, 0);
+  }
+}
+
+@keyframes wx-ambient-fog {
+  0%, 100% {
+    transform: translate3d(-5%, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(5%, 0, 0);
+    opacity: 0.8;
+  }
+}
+
+@keyframes wx-ambient-wind-streak {
+  0% {
+    transform: translate3d(-45%, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(280%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.wx-radar-scan {
+  animation: wx-radar-sweep-line 5.5s linear infinite;
+}
+
+.wx-wave-glide {
+  animation: wx-wave-glide 4.2s ease-in-out infinite;
+}
+
+.wx-beacon-ring {
+  animation: wx-beacon-ring 2.6s ease-in-out infinite;
+}
+
+.wx-sunbeam-rotate {
+  animation: wx-spin-slow 34s linear infinite;
+  transform-origin: center;
+}
+
+.wx-sunbeam-corona {
+  animation: wx-sunbeam-corona 4.2s ease-in-out infinite;
+}
+
+.wx-ambient-rain-drop {
+  animation: wx-ambient-rain-drop 1.05s linear infinite;
+}
+
+.wx-ambient-rain-ripple {
+  animation: wx-ambient-rain-ripple 1.25s ease-out infinite;
+}
+
+.wx-ambient-lightning-sky {
+  animation: wx-ambient-lightning-sky 5.4s ease-in-out infinite;
+}
+
+.wx-ambient-snow-flake {
+  animation: wx-ambient-snow-flake 3.8s ease-in-out infinite;
+}
+
+.wx-ambient-cloud {
+  animation: wx-ambient-cloud 12s ease-in-out infinite;
+}
+
+.wx-ambient-fog {
+  animation: wx-ambient-fog 9s ease-in-out infinite;
+}
+
+.wx-ambient-wind-streak {
+  animation: wx-ambient-wind-streak 1.7s linear infinite;
+}
+
+[data-reduced-motion="true"] .wx-radar-scan,
+[data-reduced-motion="true"] .wx-wave-glide,
+[data-reduced-motion="true"] .wx-beacon-ring,
+[data-reduced-motion="true"] .wx-sunbeam-rotate,
+[data-reduced-motion="true"] .wx-sunbeam-corona,
+[data-reduced-motion="true"] .wx-ambient-rain-drop,
+[data-reduced-motion="true"] .wx-ambient-rain-ripple,
+[data-reduced-motion="true"] .wx-ambient-lightning-sky,
+[data-reduced-motion="true"] .wx-ambient-snow-flake,
+[data-reduced-motion="true"] .wx-ambient-cloud,
+[data-reduced-motion="true"] .wx-ambient-fog,
+[data-reduced-motion="true"] .wx-ambient-wind-streak {
+  animation: none !important;
+}
+
+
